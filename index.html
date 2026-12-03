@@ -407,5 +407,28 @@ if(rsvp)rsvp.addEventListener('submit',async ev=>{
   ev.target.style.display='none';q('#thanks').style.display='block';
 });
 </script>
+ <script>
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("dragstart", function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === "F12" ||
+      (ctrlOrMeta && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+      (ctrlOrMeta && key === "u") ||
+      (e.metaKey && e.altKey && (key === "i" || key === "j" || key === "u"))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script> 
 </body>
 </html>
