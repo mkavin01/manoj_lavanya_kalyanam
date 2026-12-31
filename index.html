@@ -221,14 +221,53 @@ footer{padding:36px 24px 50px;text-align:center;background:var(--deep2);color:#c
 
 <div class="dark" id="events"></div>
 
-<section class="closing" aria-label="Blessings and Credits">
-  <div class="arch" aria-label="Sri Subramaniya Swamy Temple">
-    <div class="ph2">
-      <img src="temple_subramaniya.jpg" alt="Sri Subramaniya Swamy Temple" loading="lazy">
-    </div>
-  </div>
-  <p class="temple-caption">Sri Subramaniya Swamy Temple</p>
+<script>
+  const TEMPLE_IMG = "temple_subramaniya.jpg"; // change to "Subramaniam_Temple.jpg" if that's your filename
 
+  if (Array.isArray(EVENTS) && EVENTS[1] && !EVENTS[1].img) {
+    EVENTS[1].img = TEMPLE_IMG;
+  }
+
+  const eventsEl = document.querySelector("#events");
+  if (eventsEl && Array.isArray(EVENTS)) {
+    eventsEl.innerHTML = EVENTS.map((e) => {
+      const cal =
+        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+        encodeURIComponent(e.title + " – Manoj & Lavanya Sri") +
+        "&dates=" +
+        e.cal[0] +
+        "/" +
+        e.cal[1] +
+        "&ctz=Asia/Kolkata&location=" +
+        encodeURIComponent(e.venue + ", " + e.addr);
+
+      const img = e.img
+        ? `<div class="venue-img"><img src="${e.img}" alt="${e.venue}" loading="lazy"></div>`
+        : "";
+
+      return `<div class="ev reveal">
+        <div class="eyebrow">${e.wd}</div>
+        <h2>${e.title}</h2>
+        <div class="div">✦</div>
+        <div class="big">${e.day}<small>${e.mon}</small></div>
+        <div class="row">
+          <div><span class="lbl">${e.l1}</span><b>${e.t1}</b></div>
+          <div><span class="lbl">${e.l2}</span><b>${e.t2}</b></div>
+        </div>
+        <div class="lbl">You’re invited to</div>
+        <h3>${e.venue}</h3>
+        <p style="margin-top:0">${e.addr}</p>
+        ${img}
+        <div class="btns">
+          <a class="btn" target="_blank" rel="noopener" href="${cal}">Add to calendar</a>
+          <a class="btn fill" target="_blank" rel="noopener" href="${e.map}">Get directions ↗</a>
+        </div>
+      </div>`;
+    }).join("");
+  }
+</script>
+
+<section class="closing" aria-label="Blessings and Credits">
   <div class="div" aria-hidden="true">✦</div>
   <p>With the blessings of our families, Manoj &amp; Lavanya Sri invite you to celebrate with us.</p>
   <p lang="ta"><strong>வாழ்க வளமுடன்</strong></p>
