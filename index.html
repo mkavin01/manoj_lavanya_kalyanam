@@ -119,6 +119,8 @@ p{line-height:1.6;max-width:420px;margin:14px auto}
 .ev .btns{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
 .ev .venue-img{width:min(340px,88%);margin:22px auto 0;padding:7px;border:1px solid var(--gold);border-radius:150px 150px 12px 12px;background:rgba(255,255,255,.06);box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .ev .venue-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:143px 143px 6px 6px}
+.ev .venue-img.tall{border-radius:170px 170px 12px 12px}
+.ev .venue-img.tall img{aspect-ratio:3/4;border-radius:163px 163px 6px 6px}
 
 /* team groom / team bride */
 .team{background:linear-gradient(var(--lav),var(--lav2))}
@@ -270,7 +272,7 @@ const EVENTS = [
    map:"https://maps.app.goo.gl/LWWwTcvPVNpxcMQ37", img:RESORT_IMG},
   {title:"Wedding Ceremony", day:"18", mon:"February 2027", wd:"Thursday", t1:"7:00 AM", t2:"9:00 AM", l1:"Ceremony", l2:"Ceremony ends",
    venue:"Sri Subramaniya Swamy Temple", addr:"Dharapuram", cal:["20270218T070000","20270218T090000"],
-   map:"https://maps.app.goo.gl/JFoAHA1eZPXEhNbE8", img:TEMPLE_IMG}
+   map:"https://maps.app.goo.gl/JFoAHA1eZPXEhNbE8", img:TEMPLE_IMG,tall:true}
 ];
   
 
@@ -280,7 +282,7 @@ const q=s=>document.querySelector(s);
 q('#events').innerHTML=EVENTS.map(e=>{
   const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title+' – Manoj & Lavanya Sri')+'&dates='+e.cal[0]+'/'+e.cal[1]+'&ctz=Asia/Kolkata&location='+encodeURIComponent(e.venue+', '+e.addr);
   const map=e.map;
-  const img=e.img?`<div class="venue-img"><img src="${e.img}" alt="${e.venue}" loading="lazy"></div>`:'';
+  const img=e.img?`<div class="venue-img${e.tall?' tall':''}"><img src="${e.img}" alt="${e.venue}" loading="lazy"></div>`:'';
   return `<div class="ev reveal"><div class="eyebrow">${e.wd}</div><h2>${e.title}</h2><div class="div">✦</div>
   <div class="big">${e.day}<small>${e.mon}</small></div>
   <div class="row"><div><span class="lbl">${e.l1}</span><b>${e.t1}</b></div><div><span class="lbl">${e.l2}</span><b>${e.t2}</b></div></div>
